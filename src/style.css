@@ -356,6 +356,29 @@ footer.note {
   border-top: 1px solid var(--border);
   font-size: 0.82rem;
   color: var(--muted);
+  text-align: center;
+}
+
+footer.note p {
+  margin: 0;
+}
+
+footer.note p + p {
+  margin-top: 0.65rem;
+}
+
+footer.note .footer-copy {
+  font-size: 0.78rem;
+  opacity: 0.92;
+}
+
+footer.note .footer-copy a {
+  color: var(--accent);
+  text-decoration: none;
+}
+
+footer.note .footer-copy a:hover {
+  text-decoration: underline;
 }
 
 @media print {

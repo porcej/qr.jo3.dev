@@ -169,7 +169,7 @@ const app = document.querySelector<HTMLDivElement>("#app")!;
 app.innerHTML = `
 <div class="layout">
   <header class="no-print">
-    <h1>QR Studio</h1>
+    <h1>qr.jo3.dev</h1>
     <p>Links, Wi‑Fi, text, vCard, and phone/email shortcuts — with colors, error correction, and optional logo.</p>
   </header>
   <div class="grid">
@@ -432,7 +432,8 @@ app.innerHTML = `
     </div>
   </div>
   <footer class="note no-print">
-    QR codes are generated in your browser. Your content is not sent to a server. Appearance settings are saved in this browser.
+    <p>QR codes are generated in your browser. Your content is not sent to a server. Appearance settings are saved in this browser.</p>
+    <p class="footer-copy">© <a href="https://jo3.dev" rel="noopener noreferrer" target="_blank">jo3.dev</a></p>
   </footer>
 </div>
 `;

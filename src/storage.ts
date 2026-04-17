@@ -1,4 +1,5 @@
-const KEY = "qr-studio:v1";
+const KEY = "qr-jo3-dev:v1";
+const LEGACY_KEY = "qr-studio:v1";
 
 export type StoredSettings = {
   outputSize: number;
@@ -24,7 +25,17 @@ const defaults: StoredSettings = {
 
 export function loadSettings(): StoredSettings {
   try {
-    const raw = localStorage.getItem(KEY);
+    let raw = localStorage.getItem(KEY);
+    if (!raw) {
+      raw = localStorage.getItem(LEGACY_KEY);
+      if (raw) {
+        try {
+          localStorage.setItem(KEY, raw);
+        } catch {
+          /* ignore */
+        }
+      }
+    }
     if (!raw) return { ...defaults };
     const o = JSON.parse(raw) as Partial<StoredSettings>;
     return {

@@ -1,5 +1,6 @@
 {
   "name": "qr-jo3-dev",
+  "description": "Source for qr.jo3.dev — browser QR code generator (Vite + TypeScript)",
   "private": true,
   "type": "module",
   "scripts": {

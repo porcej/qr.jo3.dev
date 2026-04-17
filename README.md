@@ -1,6 +1,8 @@
-# QR Studio
+# qr.jo3.dev
 
-A browser-only QR code generator built with Vite and TypeScript. Create codes for links, plain text, vCards, Wi‑Fi (personal PSK and WPA2/WPA3‑EAP enterprise), and phone/email shortcuts. Customize colors, quiet zone, error correction, optional center logo, and export PNG, SVG, PDF, or a ZIP of PNGs for bulk lines.
+This repository contains the **source code for [qr.jo3.dev](https://qr.jo3.dev)** — a browser-only QR code generator built with Vite and TypeScript. Deployed builds of this app are what visitors see at that URL.
+
+Create codes for links, plain text, vCards, Wi‑Fi (personal PSK and WPA2/WPA3‑EAP enterprise), and phone/email shortcuts. Customize colors, quiet zone, error correction, optional center logo, and export PNG, SVG, PDF, or a ZIP of PNGs for bulk lines.
 
 All encoding runs locally in the client; payloads are not sent to a server.
 
@@ -31,7 +33,7 @@ npm run preview
 
 ## Deploying on Cloudflare Pages
 
-This app is a static site after build. In the Cloudflare Pages project:
+This app is a static site after build. In the Cloudflare Pages project (for example, the one serving **qr.jo3.dev**):
 
 - **Build command:** `npm run build`
 - **Build output directory:** `dist`
