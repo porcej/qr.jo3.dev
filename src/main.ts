@@ -90,9 +90,12 @@ function getPayload(mode: Mode, root: HTMLElement): string {
       smsMode: kind === "sms" ? smsMode : undefined,
     });
   }
-  const fn = root.querySelector<HTMLInputElement>("#vcard-fn")?.value ?? "";
   const input: VCardInput = {
-    fullName: fn,
+    prefix: root.querySelector<HTMLInputElement>("#vcard-prefix")?.value,
+    firstName: root.querySelector<HTMLInputElement>("#vcard-first")?.value,
+    middleName: root.querySelector<HTMLInputElement>("#vcard-middle")?.value,
+    lastName: root.querySelector<HTMLInputElement>("#vcard-last")?.value,
+    suffix: root.querySelector<HTMLInputElement>("#vcard-suffix")?.value,
     organization: root.querySelector<HTMLInputElement>("#vcard-org")?.value,
     title: root.querySelector<HTMLInputElement>("#vcard-title")?.value,
     phone: root.querySelector<HTMLInputElement>("#vcard-phone")?.value,
@@ -318,9 +321,29 @@ app.innerHTML = `
           </div>
         </div>
         <div id="block-vcard" class="vcard-fields hidden">
-          <div class="field">
-            <label for="vcard-fn">Full name <span style="color:var(--danger)">*</span></label>
-            <input type="text" id="vcard-fn" placeholder="Alex Doe" autocomplete="name" />
+          <div class="row-2">
+            <div class="field">
+              <label for="vcard-first">First name</label>
+              <input type="text" id="vcard-first" placeholder="Alex" autocomplete="given-name" />
+            </div>
+            <div class="field">
+              <label for="vcard-last">Last name</label>
+              <input type="text" id="vcard-last" placeholder="Doe" autocomplete="family-name" />
+            </div>
+          </div>
+          <div class="row-3">
+            <div class="field">
+              <label for="vcard-prefix">Prefix</label>
+              <input type="text" id="vcard-prefix" placeholder="Dr." autocomplete="honorific-prefix" />
+            </div>
+            <div class="field">
+              <label for="vcard-middle">Middle name</label>
+              <input type="text" id="vcard-middle" autocomplete="additional-name" />
+            </div>
+            <div class="field">
+              <label for="vcard-suffix">Suffix</label>
+              <input type="text" id="vcard-suffix" placeholder="Jr." autocomplete="honorific-suffix" />
+            </div>
           </div>
           <div class="row-2">
             <div class="field">

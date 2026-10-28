@@ -185,9 +185,18 @@ select:focus {
   gap: 0.75rem;
 }
 
+.row-3 {
+  display: grid;
+  gap: 0.75rem;
+}
+
 @media (min-width: 480px) {
   .row-2 {
     grid-template-columns: 1fr 1fr;
+  }
+
+  .row-3 {
+    grid-template-columns: 1fr 1fr 1fr;
   }
 }
 
